@@ -121,6 +121,11 @@ Or all ten, from inside Claude Code:
 - **[incrementality-testing](https://github.com/Hiberius/incrementality-testing)**: how to find out whether the new angle actually worked
 - **[ad-comment-moderation](https://github.com/Hiberius/ad-comment-moderation)**: the competitors who show up in your own comments
 
+## Works well with
+
+- [Post generator](https://github.com/Hiberius/instagram-facebook-post-generator) learns your style from your website and keeps making Instagram and Facebook posts
+- [CreativeLift AI](https://github.com/Hiberius/creativelift-ai) is a full platform that tests the versions of your ads on your own site
+
 ## Who makes this
 
 [Generation L](https://generationl.agency/?utm_source=github&utm_campaign=competitor-ad-intelligence) is a lead generation agency in València, run by Christian Calabrò, in design and marketing since 2009. We draw the ads, build the pages and write the code. We plan, make and buy the campaigns too.
