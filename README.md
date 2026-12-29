@@ -1,40 +1,21 @@
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg">
-    <img alt="Competitor Ad Intelligence: an Agent Skill that scores competitor creatives from public ad libraries without spend data" src="assets/hero-dark.svg" width="100%">
-  </picture>
-</p>
+<p><a href="#install"><picture><source media="(max-width: 767px)" srcset=".github/cover-phone.webp"><img src=".github/cover.webp" width="100%" alt="Your rivals’ best ads. A magnifying glass over a wall of ads, on the one that has been running for 99 days."></picture></a></p>
 
-<h1 align="center">Competitor Ad Intelligence</h1>
+# Competitor ad analysis: spot the ads that work
 
-<p align="center"><b>Rank competitors' ads from the Meta Ad Library and Google Ads Transparency Center without spend data: a Winner Score over longevity, variants, geographic spread, velocity and recency, plus the lineage grouping that makes longevity honest.</b></p>
+Nobody publishes what a competitor spends, so this skill looks at what they cannot fake: how long an ad has been running, in how many versions and in how many countries. Your AI agent gives you a ranking, and the ideas you have not tried yet.
 
-<p align="center">
-<a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-2ea44f.svg"></a>
-  <img alt="Python 3.8+" src="https://img.shields.io/badge/python-3.8%2B-3776AB?logo=python&logoColor=white">
-  <img alt="Zero dependencies" src="https://img.shields.io/badge/dependencies-0-6E56CF">
-  <img alt="No network calls" src="https://img.shields.io/badge/network-never-8f9bb8">
-  <img alt="35 tests" src="https://img.shields.io/badge/tests-35%20passing-2ea44f">
-</p>
+<p><picture><source media="(max-width: 767px)" srcset=".github/steps-phone.webp"><img src=".github/steps.webp" width="100%" alt="Three steps: Give it the ads you collected from your competitors. It sees that three of them are the same idea, uploaded again. Time on air, versions and countries make the score."></picture></p>
 
-<p align="center">
-  <code>npx skills add Hiberius/competitor-ad-intelligence</code>
-</p>
+```bash
+npx skills add Hiberius/competitor-ad-intelligence
+```
 
-<p align="center">
-  <sub>Works with Claude Code, Claude Desktop, Codex, Cursor, Windsurf, OpenClaw and
-  anything else that reads a <code>SKILL.md</code>.</sub>
-</p>
-
----
-
+Works with Claude Code, Claude Desktop, Codex, Cursor and any agent that reads a `SKILL.md`. Python 3.8 or later, no dependencies, no network calls, 34 tests, MIT.
 
 ## Every spend number you have seen is estimated
 
-Not the Meta Ad Library, not the Google Ads Transparency Center, not the paid tools.
-Nobody publishes what a competitor spent on a creative, so every figure in every
-competitor-intelligence product is a model output presented as a measurement.
+Nobody publishes what a competitor spent on an ad, so every figure you see is a guess: in the
+Meta Ad Library, in the Google Ads Transparency Center and in the paid tools.
 
 So stop trying to measure spend and score what is actually observable, and what a losing
 ad cannot fake for long:
@@ -43,8 +24,8 @@ ad cannot fake for long:
 score = 0.35·longevity + 0.25·variants + 0.20·geo + 0.10·velocity + 0.10·recency
 ```
 
-Nobody keeps paying for an ad that loses money, and nobody produces twelve versions of a
-loser. Those two facts carry 60% of the weight.
+Few companies pay for months for an ad that loses money, or make twelve versions of one.
+Those two signals carry 60% of the weight.
 
 ## What it does
 
@@ -54,22 +35,14 @@ loser. Those two facts carry 60% of the weight.
 | `score` | The Winner Score, the five signal values behind it, and a stage: battle-tested, gaining traction, new test |
 | `gaps` | Angles working for competitors and absent from your own account |
 
-
 ## How it works inside
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/diagram-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="assets/diagram-light.svg">
-    <img alt="How competitor ad scoring works: group re-uploads into lineages first, then score five observable signals, then find the angle gaps" src="assets/diagram-dark.svg" width="100%">
-  </picture>
-</p>
-
+<p><picture><source media="(max-width: 767px)" srcset=".github/how-phone.webp"><img src=".github/how.webp" width="100%" alt="Group first, score second. In that order the ranking inverts: ad libraries, your archive, lineage, winner score, stage, shortlist, angle gaps"></picture></p>
 
 ## Group re-uploads first, or the ranking is wrong
 
 ```bash
-python3 scripts/adscore.py lineage creatives.csv --out grouped.csv
+python3 scripts/adscore.py lineage templates/competitors.example.csv --out grouped.csv
 ```
 ```
 9 creatives -> 7 lineages (2 re-uploads collapsed)
@@ -82,7 +55,7 @@ one concept that had been running for 99 days. An advertiser who rotates creativ
 schedule looks like someone running short tests, and is not.
 
 ```bash
-python3 scripts/adscore.py score grouped.csv --top 5
+python3 scripts/adscore.py score grouped.csv --top 5 --today 2026-09-08
 ```
 ```
 SCORE  ADVERTISER           HEADLINE                                    DAYS  VAR  GEO  STAGE
@@ -96,70 +69,68 @@ SCORE  ADVERTISER           HEADLINE                                    DAYS  VA
 ## The output that changes a media plan
 
 ```bash
-python3 scripts/adscore.py gaps competitors.csv --mine mine.csv
+python3 scripts/adscore.py gaps templates/competitors.example.csv \
+  --mine templates/mine.example.csv --today 2026-09-08
 ```
 ```
 ANGLE            THEIRS    SHARE     OURS    SHARE     GAP
-how-to                1      33%        0       0%     +33%
-offer                 2      67%        2      67%      +0%
+how-to                1      50%        0       0%     +50%
+offer                 1      50%        2      67%     -17%
 urgency               0       0%        1      33%     -33%
 
 Working for them, absent from your account: how-to
 ```
 
-Not "here are their ads". "Here is the thing you are not testing."
+It names the thing they are testing and you are not.
 
 ## Archive, do not query
 
-The corpus is the asset. Mark disappeared ads as **ended**, never delete them: deleting
+Mark disappeared ads as **ended**, never delete them: deleting
 destroys the longevity series, which is 35% of the score. Store the creative **file**, not
-the URL, because ad image URLs expire and a library of dead links is a library of nothing.
+the URL, because ad image URLs expire.
 
 ## Collection is out of scope
 
-No scraping code ships here. Use each platform's official API where one exists and its
+There is no scraping code here. Use each platform's official API where one exists and its
 public interface where one does not, and read the terms of service first. This skill is
 about what to do with a corpus once you have one.
 
+## Install
 
-## Documentation
+One skill:
 
-- [`SKILL.md`](SKILL.md) — the skill itself, what the agent reads
-- [`references/winner-score.md`](references/winner-score.md) — every signal, its weight, its saturation point, the stage thresholds, how to retune
-- [`references/sources-and-limits.md`](references/sources-and-limits.md) — the four public ad libraries, what each gives you, and the five things none of them will
+```bash
+npx skills add Hiberius/competitor-ad-intelligence
+```
 
-
-## Related skills
-
-- **[cpa-profit-ops](https://github.com/Hiberius/cpa-profit-ops)** — what to do with the budget once you know what to test
-- **[incrementality-testing](https://github.com/Hiberius/incrementality-testing)** — how to find out whether the new angle actually worked
-- **[ad-comment-moderation](https://github.com/Hiberius/ad-comment-moderation)** — the competitors who show up in your own comments
-
-All ten in one install:
+Or all ten, from inside Claude Code:
 
 ```
 /plugin marketplace add Hiberius/hiberius-skills
 ```
 
+## Documentation
 
-## Work with me
+- [`SKILL.md`](SKILL.md): the skill itself, what the agent reads
+- [`references/winner-score.md`](references/winner-score.md): every signal, its weight, its saturation point, the stage thresholds, how to retune
+- [`references/sources-and-limits.md`](references/sources-and-limits.md): the four public ad libraries, what each gives you, and the five things none of them will
 
-I build the systems these skills came out of: performance marketing infrastructure,
-lead pipelines, ad account tooling, internal automation, and products on the Cloudflare
-edge stack. If you need something like this built properly, I take on freelance and
-contract work.
+## Related skills
 
-**[Christian Calabro — github.com/Hiberius](https://github.com/Hiberius)**
+- **[cpa-profit-ops](https://github.com/Hiberius/cpa-profit-ops)**: what to do with the budget once you know what to test
+- **[incrementality-testing](https://github.com/Hiberius/incrementality-testing)**: how to find out whether the new angle actually worked
+- **[ad-comment-moderation](https://github.com/Hiberius/ad-comment-moderation)**: the competitors who show up in your own comments
 
-Performance marketing · media buying · TypeScript · Cloudflare Workers · Next.js · Python
+## Who makes this
 
----
+[Generation L](https://generationl.agency/?utm_source=github&utm_campaign=competitor-ad-intelligence) is a lead generation agency in València, run by Christian Calabrò, in design and marketing since 2009. We draw the ads, build the pages and write the code. We plan, make and buy the campaigns too.
+
+**[Get a proposal](https://generationl.agency/get-a-proposal?utm_source=github&utm_campaign=competitor-ad-intelligence)** or write to [christian@generationl.agency](mailto:christian@generationl.agency). Christian answers.
 
 ## Contributing
 
-Issues and pull requests welcome. The rule for a change to the skill itself: it has to
-be something you learned by getting it wrong once, not something you read in the docs.
+Issues and pull requests are welcome.
 
 ## License
 
-MIT. No network calls, no telemetry, no dependencies.
+MIT.

@@ -87,8 +87,7 @@ The corpus is the asset, not the query.
 
 - Mark disappeared ads as **ended**, never delete them. Deleting destroys the longevity
   series, which is 35% of the score.
-- Store the creative **file**, not the URL. Ad image URLs expire; a library of dead links
-  is a library of nothing.
+- Store the creative **file**, not the URL. Ad image URLs expire.
 - Store first seen and last seen per country, not just globally.
 
 Nobody can sell you back a historical series you failed to collect.
